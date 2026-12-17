@@ -125,12 +125,13 @@ body.studio { background: #000; color: #f0f0f0; }
 }
 
 /* the sign-in gate: centred in the viewport with the mark above it */
-.st-main { display: flex; flex-direction: column; min-height: calc(100vh - 76px); }
 #gate {
-  width: 100%; max-width: 420px;
-  margin-inline: auto; margin-block: auto;
-  padding: 26px 22px 24px;
-  text-align: center;
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 110px); overflow: auto;
+  margin: 0; padding: 26px 22px 24px;
+  text-align: center; z-index: 5;
 }
 #gate h2 { text-align: center; margin-bottom: 10px; }
 #gate .st-card__sub { text-align: center; }
@@ -141,7 +142,6 @@ body.studio { background: #000; color: #f0f0f0; }
   margin: 0 auto 26px; display: flex;
 }
 @media (max-width: 700px) {
-  .st-main { min-height: calc(100vh - 64px); }
-  #gate { padding: 22px 18px 20px; }
+  #gate { padding: 22px 18px 20px; max-height: calc(100dvh - 96px); }
   .st-gate__mark { width: 82px; height: 82px; font-size: 1.32rem; margin-bottom: 22px; }
 }
