@@ -123,3 +123,25 @@ body.studio { background: #000; color: #f0f0f0; }
   #projectForm .st-savebar .st-check { order: 2; flex: 0 0 auto; border: 1px solid #333; border-radius: 50px; padding: 0 12px; }
   #projectForm .st-field input, #projectForm .st-field textarea, #projectForm .st-field select { scroll-margin-bottom: 90px; }
 }
+
+/* the sign-in gate: centred in the viewport with the mark above it */
+.st-main { display: flex; flex-direction: column; min-height: calc(100vh - 76px); }
+#gate {
+  width: 100%; max-width: 420px;
+  margin-inline: auto; margin-block: auto;
+  padding: 26px 22px 24px;
+  text-align: center;
+}
+#gate h2 { text-align: center; margin-bottom: 10px; }
+#gate .st-card__sub { text-align: center; }
+#gate .st-field > label { text-align: right; }
+#gate .st-btn { width: 100%; margin-top: 4px; }
+.st-gate__mark {
+  width: 96px; height: 96px; font-size: 1.55rem;
+  margin: 0 auto 26px; display: flex;
+}
+@media (max-width: 700px) {
+  .st-main { min-height: calc(100vh - 64px); }
+  #gate { padding: 22px 18px 20px; }
+  .st-gate__mark { width: 82px; height: 82px; font-size: 1.32rem; margin-bottom: 22px; }
+}
