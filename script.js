@@ -61,15 +61,15 @@ function itemType(item) {
 
 // For suggestions grid on index
 const allProjects = [
-  { id: "villa", title: "فيلا سكنية حديثة", titleEn: "Modern Residential Villa", category: "residential", img: "https://images.unsplash.com/photo-1487958449943-2429e8be8624?w=400&h=400&fit=crop" },
-  { id: "complex", title: "مجمع سكني فاخر", titleEn: "Luxury Residential Complex", category: "residential", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=400&fit=crop" },
-  { id: "apartment", title: "تصميم داخلي - شقة", titleEn: "Interior Design — Apartment", category: "interior", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=400&fit=crop" },
-  { id: "office", title: "مبنى إداري حديث", titleEn: "Modern Office Building", category: "commercial", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=400&fit=crop" },
-  { id: "museum", title: "مركز ثقافي ومتحف", titleEn: "Cultural Center & Museum", category: "public", img: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&h=400&fit=crop" },
-  { id: "resort", title: "منتجع سياحي", titleEn: "Tourist Resort", category: "landscape", img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=400&h=400&fit=crop" },
-  { id: "beach", title: "بيت صيفي على البحر", titleEn: "Seaside Summer House", category: "residential", img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=400&fit=crop" },
-  { id: "mall", title: "مركز تسوق حديث", titleEn: "Modern Shopping Center", category: "commercial", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=400&fit=crop" },
-  { id: "workspace", title: "تصميم مكتب حديث", titleEn: "Modern Office Interior", category: "interior", img: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=400&h=400&fit=crop" }
+  { id: "villa", title: "فيلا سكنية حديثة", titleEn: "Modern Residential Villa", category: "residential", img: "assets/img/1487958449943-2429e8be8624-400x400.jpg" },
+  { id: "complex", title: "مجمع سكني فاخر", titleEn: "Luxury Residential Complex", category: "residential", img: "assets/img/1600585154340-be6161a56a0c-400x400.jpg" },
+  { id: "apartment", title: "تصميم داخلي - شقة", titleEn: "Interior Design — Apartment", category: "interior", img: "assets/img/1600607687939-ce8a6c25118c-400x400.jpg" },
+  { id: "office", title: "مبنى إداري حديث", titleEn: "Modern Office Building", category: "commercial", img: "assets/img/1497366216548-37526070297c-400x400.jpg" },
+  { id: "museum", title: "مركز ثقافي ومتحف", titleEn: "Cultural Center & Museum", category: "public", img: "assets/img/1600566753086-00f18fb6b3ea-400x400.jpg" },
+  { id: "resort", title: "منتجع سياحي", titleEn: "Tourist Resort", category: "landscape", img: "assets/img/1600047509807-ba8f99d2cdde-400x400.jpg" },
+  { id: "beach", title: "بيت صيفي على البحر", titleEn: "Seaside Summer House", category: "residential", img: "assets/img/1600596542815-ffad4c1539a9-400x400.jpg" },
+  { id: "mall", title: "مركز تسوق حديث", titleEn: "Modern Shopping Center", category: "commercial", img: "assets/img/1486406146926-c627a92ad1ab-400x400.jpg" },
+  { id: "workspace", title: "تصميم مكتب حديث", titleEn: "Modern Office Interior", category: "interior", img: "assets/img/1497366754035-f200968a6e72-400x400.jpg" }
 ];
 
 // ===== Global search UI =====
@@ -172,7 +172,7 @@ function initGlobalSearch() {
 
 // ===== Index-only: Filter + Search Logic =====
 const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
+let projectCards = document.querySelectorAll('.project-card');
 const resultsInfo = document.getElementById('resultsInfo');
 const noResults = document.getElementById('noResults');
 const suggestionsGrid = document.getElementById('suggestionsGrid');
@@ -232,6 +232,51 @@ function resetAll() {
   if (dropdown) dropdown.classList.remove('open');
 }
 
+// ===== Projects from the database =====
+/* The cards in index.html are the fallback. When the database answers with
+   published projects, they replace them - so a project added in the studio
+   shows up here without a deploy. Nothing is removed if it does not answer. */
+let projectList = allProjects;
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderProjectCards(list) {
+  const grid = document.getElementById('projectsGrid');
+  if (!grid || !list || !list.length) return false;
+  if (window.DEZNP) window.DEZNP.registerEnglish(list);
+  grid.innerHTML = list.map(p => {
+    const title = esc(p.title);
+    const tags = esc([p.title, p.catLabel, p.titleEn].filter(Boolean).join(' '));
+    return `<a href="project.html?id=${encodeURIComponent(p.id)}" class="project-card" data-category="${esc(p.category)}" data-tags="${tags}">
+      <div class="project-image">
+        <img src="${esc(p.thumb || p.cover)}" alt="${title}" loading="lazy">
+      </div>
+      <div class="project-info">
+        <h3${p.titleEn ? ` data-i18n-p="${esc(p.id)}"` : ''}>${title}</h3>
+        <span>${esc(p.catLabelEn || p.category)}</span>
+      </div>
+    </a>`;
+  }).join('');
+  projectCards = document.querySelectorAll('.project-card');
+  projectList = list.map(p => ({
+    id: p.id, title: p.title, titleEn: p.titleEn, category: p.category, img: p.thumb || p.cover
+  }));
+  return true;
+}
+
+function loadProjectsFromDb() {
+  if (!window.DEZNP || !document.getElementById('projectsGrid')) return;
+  window.DEZNP.published().then(rows => {
+    if (!rows || !rows.length) return;
+    if (!renderProjectCards(rows)) return;
+    if (window.DEZN_I18N) window.DEZN_I18N.applyLanguage(window.DEZN_I18N.getLang());
+    applyFilters();
+  });
+}
+
 // ===== Filter buttons =====
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -249,16 +294,16 @@ function updateSuggestions() {
   let suggested = [];
 
   if (currentFilter !== 'all') {
-    suggested = allProjects.filter(p => p.category === currentFilter);
+    suggested = projectList.filter(p => p.category === currentFilter);
   } else if (currentSearch) {
-    suggested = allProjects.filter(p =>
+    suggested = projectList.filter(p =>
       p.title.toLowerCase().includes(currentSearch) ||
       p.category.includes(currentSearch)
     );
   }
 
   if (suggested.length < 4) {
-    const shuffled = [...allProjects].sort(() => 0.5 - Math.random());
+    const shuffled = [...projectList].sort(() => 0.5 - Math.random());
     suggested = shuffled.slice(0, 4);
   } else {
     suggested = suggested.slice(0, 4);
@@ -289,6 +334,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 document.addEventListener('DOMContentLoaded', () => {
   initGlobalSearch();
   updateSuggestions();
+  loadProjectsFromDb();
 
   projectCards.forEach((card, index) => {
     card.style.opacity = '0';

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النشر — DEZN</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="لوحة نشر مشاريع DEZN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./assets/studio.css">
+</head>
+<body class="studio">
+
+<header class="st-head container">
+  <div class="st-head__brand">
+    <div class="logo-box">DE<br>ZN</div>
+    <div>
+      <h1>لوحة النشر</h1>
+      <p>هذه الصفحة مش مربوطة بمكان في الموقع.</p>
+    </div>
+  </div>
+  <button class="st-btn st-btn--ghost" id="logout" type="button" hidden>خروج</button>
+</header>
+
+<main class="st-main container">
+
+  <!-- الدخول -->
+  <div class="st-card" id="gate" hidden>
+    <h2>الدخول</h2>
+    <p class="st-card__sub">بنفس حساب النشر بتاعك. اللي بيحدد إذا كنت تنشر هو بريدك في قايمة المحررين، مش الصفحة دي.</p>
+    <form id="loginForm">
+      <div class="st-field">
+        <label for="loginEmail">البريد</label>
+        <input id="loginEmail" type="email" name="email" required autocomplete="username" dir="ltr">
+      </div>
+      <div class="st-field">
+        <label for="loginPass">كلمة السر</label>
+        <input id="loginPass" type="password" name="password" required autocomplete="current-password">
+      </div>
+      <button class="st-btn" type="submit">دخول</button>
+    </form>
+    <p id="loginMsg" class="st-msg" hidden></p>
+  </div>
+
+  <!-- المشاريع -->
+  <div id="app" hidden>
+    <div class="st-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0">المشاريع</h2>
+        <button class="st-btn" id="newBtn" type="button">مشروع جديد</button>
+      </div>
+      <p class="st-card__sub">المنشور منها بيظهر على الموقع على طول. المسودة بتتحفظ ومش بتظهر لحد ما تعلّم «منشور».</p>
+      <div class="st-list" id="list"></div>
+    </div>
+
+    <!-- المحرر -->
+    <div class="st-card" id="editor" hidden>
+      <h2 id="editorTitle">مشروع جديد</h2>
+      <form id="projectForm" novalidate>
+
+        <div class="st-grid">
+          <div class="st-field">
+            <label for="fTitle">العنوان</label>
+            <input id="fTitle" name="title" required>
+          </div>
+          <div class="st-field">
+            <label for="fTitleEn">العنوان بالإنجليزي (اختياري)</label>
+            <input id="fTitleEn" name="title_en" dir="ltr">
+          </div>
+        </div>
+
+        <div class="st-grid">
+          <div class="st-field">
+            <label for="fSlug">الرابط (slug)</label>
+            <input id="fSlug" name="slug" dir="ltr" placeholder="villa" pattern="[a-z0-9\-]+">
+            <p class="st-hint">حروف إنجليزية صغيرة وأرقام وشرطات. لو سيبته فاضي بيتولد من العنوان.</p>
+          </div>
+          <div class="st-field">
+            <label for="fCategory">القسم</label>
+            <select id="fCategory" name="category">
+              <option value="residential">سكني</option>
+              <option value="commercial">تجاري</option>
+              <option value="interior">داخلي</option>
+              <option value="public">عام / ثقافي</option>
+              <option value="landscape">منتجعات</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="st-grid">
+          <div class="st-field">
+            <label for="fCatLabel">اسم القسم كما يظهر</label>
+            <input id="fCatLabel" name="cat_label" placeholder="سكني">
+          </div>
+          <div class="st-field">
+            <label for="fMeta">سطر تحت العنوان</label>
+            <input id="fMeta" name="meta" placeholder="Residential Architecture · 2025 · 450 م²">
+          </div>
+        </div>
+
+        <div class="st-grid">
+          <div class="st-field">
+            <label for="fYear">السنة</label>
+            <input id="fYear" name="year" inputmode="numeric" placeholder="2025">
+          </div>
+          <div class="st-field">
+            <label for="fLocation">الموقع</label>
+            <input id="fLocation" name="location" placeholder="القاهرة">
+          </div>
+        </div>
+
+        <div class="st-field">
+          <label for="fBody">الوصف</label>
+          <textarea id="fBody" name="body" placeholder="اكتب الوصف هنا. سطر فاضي بين الفقرات بيعمل فقرة جديدة، و«## » في أول سطر بيعمل عنوان فرعي، و«- » بيعمل قائمة."></textarea>
+          <p class="st-hint">سطر فاضي بين الفقرات = فقرة جديدة. «## » = عنوان فرعي. «- » = قائمة.</p>
+        </div>
+
+        <div class="st-field">
+          <label>صورة الغلاف</label>
+          <div class="st-cover">
+            <img id="coverPreview" alt="" hidden>
+            <div class="st-cover__side">
+              <p class="st-hint" style="margin-top:0">صورة واحدة، وهي اللي تظهر في القائمة وفي صفحة المشروع. بتتصغّر لوحدها قبل الرفع.</p>
+              <label class="st-upload" for="coverFile">ارفع صورة الغلاف</label>
+              <input id="coverFile" type="file" accept="image/*" hidden>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-field">
+          <label>صور المشروع</label>
+          <p class="st-hint" style="margin-top:0">أي عدد. بتظهر تحت صورة الغلاف في صفحة المشروع.</p>
+          <label class="st-upload" for="galleryFile">أضف صور</label>
+          <input id="galleryFile" type="file" accept="image/*" multiple hidden>
+          <div class="st-thumbs" id="thumbs"></div>
+        </div>
+
+        <div class="st-savebar">
+          <button class="st-btn" type="submit" id="saveBtn">حفظ</button>
+          <label class="st-check"><input type="checkbox" name="published"> منشور</label>
+          <button class="st-btn st-btn--ghost" type="button" id="cancelBtn">إلغاء</button>
+          <button class="st-btn st-btn--danger" type="button" id="delBtn" hidden>حذف</button>
+        </div>
+        <p id="formMsg" class="st-msg" hidden></p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="./assets/config.js"></script>
+<script src="./assets/studio.js"></script>
+</body>
+</html>

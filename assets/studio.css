@@ -1,0 +1,125 @@
+/* ==========================================================================
+   DEZN — publishing page.
+   The site's own language: black ground, white ink, hairlines, pill buttons.
+   Written phone first: one column, tall fields, the save row held at the
+   bottom of the screen while the form scrolls.
+   ========================================================================== */
+
+body.studio { background: #000; color: #f0f0f0; }
+
+.st-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; padding-block: 18px 16px; border-bottom: 1px solid #1c1c1c;
+}
+.st-head__brand { display: flex; align-items: center; gap: 12px; }
+.st-head__brand .logo-box { width: 38px; height: 38px; font-size: 0.72rem; }
+.st-head h1 { font-size: 1.15rem; font-weight: 600; margin: 0; }
+.st-head p { margin: 2px 0 0; font-size: 0.78rem; color: #8a8a8a; }
+
+.st-main { padding-block: 18px 40px; max-width: 780px; margin: 0 auto; }
+
+.st-card {
+  background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 10px;
+  padding: 18px; margin-bottom: 16px;
+}
+.st-card h2 { font-size: 1.02rem; margin: 0 0 4px; }
+.st-card__sub { color: #8a8a8a; font-size: 0.82rem; line-height: 1.8; margin: 0 0 14px; }
+
+/* fields */
+.st-field { margin-bottom: 14px; }
+.st-field > label {
+  display: block; font-size: 0.78rem; color: #9a9a9a; margin-bottom: 6px;
+}
+.st-field input, .st-field textarea, .st-field select {
+  width: 100%; background: #050505; border: 1px solid #262626; border-radius: 8px;
+  color: #f0f0f0; padding: 13px 14px; font-family: 'Cairo', sans-serif; font-size: 16px;
+  min-height: 50px;
+}
+.st-field textarea { min-height: 170px; line-height: 1.9; resize: vertical; }
+.st-field input:focus, .st-field textarea:focus, .st-field select:focus {
+  outline: 0; border-color: #fff;
+}
+.st-field input[dir="ltr"] { text-align: left; }
+.st-hint { font-size: 0.75rem; color: #6f6f6f; margin: 8px 0 0; line-height: 1.8; }
+.st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* buttons */
+.st-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #fff; color: #000; border: 1px solid #fff; border-radius: 50px;
+  padding: 13px 22px; font-family: 'Cairo', sans-serif; font-size: 0.95rem;
+  font-weight: 600; cursor: pointer; min-height: 48px;
+}
+.st-btn--ghost { background: transparent; color: #ddd; border-color: #333; }
+.st-btn--danger { background: transparent; color: #ff8f8f; border-color: #4a2020; }
+.st-btn[disabled] { opacity: 0.45; cursor: default; }
+
+/* the list */
+.st-list { display: grid; gap: 12px; }
+.st-row {
+  display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: start;
+  background: #0d0d0d; border: 1px solid #1e1e1e; border-radius: 10px; padding: 12px;
+}
+.st-row img { width: 84px; height: 84px; object-fit: cover; border-radius: 6px; background: #161616; }
+.st-row__title { font-size: 0.98rem; line-height: 1.5; margin: 0 0 4px; }
+.st-row__meta { font-size: 0.76rem; color: #8a8a8a; margin: 0 0 10px; }
+.st-row__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-chip {
+  font-size: 0.7rem; padding: 2px 9px; border-radius: 50px; border: 1px solid #333;
+  color: #bbb; margin-inline-start: 6px; white-space: nowrap;
+}
+.st-chip--live { border-color: #fff; color: #fff; }
+
+.st-msg { border-radius: 8px; padding: 11px 13px; font-size: 0.84rem; line-height: 1.8; margin: 12px 0 0; }
+.st-msg--ok { background: #0e1a10; border: 1px solid #1d3a22; color: #b8e6c1; }
+.st-msg--err { background: #1a0e0e; border: 1px solid #3a1d1d; color: #f0b9b9; }
+
+/* images */
+.st-cover { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: start; }
+.st-cover img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid #262626; background: #111; }
+.st-cover__side { min-width: 0; }
+.st-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 12px; }
+.st-thumb { position: relative; }
+.st-thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1px solid #262626; }
+.st-thumb button {
+  position: absolute; inset-inline-end: 4px; top: 4px; width: 26px; height: 26px;
+  border-radius: 50%; border: 0; background: rgba(0,0,0,.75); color: #fff; cursor: pointer;
+  font-size: 14px; line-height: 1;
+}
+.st-upload { display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 48px; border: 1px dashed #3a3a3a; border-radius: 8px;
+  color: #ccc; font-size: 0.85rem; cursor: pointer; margin-top: 12px; }
+.st-upload:hover { border-color: #666; color: #fff; }
+
+.st-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.st-check {
+  display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #ccc;
+  min-height: 44px; cursor: pointer;
+}
+.st-check input { width: auto; accent-color: #fff; }
+
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- phone */
+@media (max-width: 700px) {
+  .st-main { padding-block: 14px 24px; }
+  .st-card { padding: 15px; border-radius: 12px; }
+  .st-grid { grid-template-columns: 1fr; gap: 0; }
+  .st-cover { grid-template-columns: 1fr; }
+  .st-cover img { width: 100%; height: 180px; }
+  .st-row { grid-template-columns: 1fr; }
+  .st-row img { width: 100%; height: 150px; }
+  .st-row__acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .st-row__acts .st-btn { width: 100%; padding: 0 8px; min-height: 44px; font-size: 0.85rem; }
+
+  /* save and publish ride at the bottom while the form scrolls */
+  #projectForm .st-savebar {
+    position: sticky; bottom: 0; z-index: 6;
+    margin: 10px -15px 0; padding: 10px 15px calc(10px + env(safe-area-inset-bottom));
+    background: #000; border-top: 1px solid #262626;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  #projectForm .st-savebar .st-btn { order: 1; flex: 1 1 auto; }
+  #projectForm .st-savebar .st-check { order: 2; flex: 0 0 auto; border: 1px solid #333; border-radius: 50px; padding: 0 12px; }
+  #projectForm .st-field input, #projectForm .st-field textarea, #projectForm .st-field select { scroll-margin-bottom: 90px; }
+}

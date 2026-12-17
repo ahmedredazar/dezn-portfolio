@@ -78,7 +78,10 @@
     <img id="lbImg" src="" alt="">
   </div>
 
+  <script src="./assets/config.js"></script>
+  <script src="./assets/portfolio.js"></script>
   <script>
+  let DB = null;
   const PROJECTS = {
     villa: {
       title: 'فيلا سكنية حديثة',
@@ -105,10 +108,10 @@
         <p>تم التنفيذ باستخدام: AutoCAD · Revit · 3ds Max</p>
       `,
       imgs: [
-        'https://images.unsplash.com/photo-1487958449943-2429e8be8624?w=1400&h=900&fit=crop',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop'
+        'assets/img/1487958449943-2429e8be8624-1400x900.jpg',
+        'assets/img/1600585154340-be6161a56a0c-800x600.jpg',
+        'assets/img/1600607687939-ce8a6c25118c-800x600.jpg',
+        'assets/img/1600596542815-ffad4c1539a9-800x600.jpg'
       ]
     },
     complex: {
@@ -119,9 +122,9 @@
       specs: [['المساحة','12000 م²'],['السنة','2024'],['النوع','مجمع سكني'],['الوحدات','48'],['الموقع','القاهرة']],
       body: '<p>مجمع سكني منظم حول أفنية خضراء مشتركة. كل وحدة تحتفظ بخصوصيتها مع إحساس بالمجتمع في المساحات المشتركة.</p><p>الممرات والفراغات العامة مصممة لتقليل الحركة العابرة وزيادة الأمان والخصوصية.</p>',
       imgs: [
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&h=900&fit=crop',
-        'https://images.unsplash.com/photo-1487958449943-2429e8be8624?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&fit=crop'
+        'assets/img/1600585154340-be6161a56a0c-1400x900.jpg',
+        'assets/img/1487958449943-2429e8be8624-800x600.jpg',
+        'assets/img/1600047509807-ba8f99d2cdde-800x600.jpg'
       ]
     },
     apartment: {
@@ -132,9 +135,9 @@
       specs: [['المساحة','180 م²'],['السنة','2025'],['النوع','تصميم داخلي'],['الغرف','3+1']],
       body: '<p>تصميم داخلي هادئ لشقة سكنية: خامات طبيعية، إضاءة ناعمة، وتكوين بسيط للأثاث والمساحات.</p><p>الألوان محايدة مع لمسات خشبية ومعدنية خفيفة لخلق جو مريح للعائلة.</p>',
       imgs: [
-        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&h=900&fit=crop',
-        'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&h=600&fit=crop'
+        'assets/img/1600607687939-ce8a6c25118c-1400x900.jpg',
+        'assets/img/1600566753190-17f0baa2a6c3-800x600.jpg',
+        'assets/img/1497366754035-f200968a6e72-800x600.jpg'
       ]
     },
     office: {
@@ -145,9 +148,9 @@
       specs: [['المساحة','8500 م²'],['السنة','2024'],['النوع','مكاتب'],['الأدوار','12']],
       body: '<p>مبنى إداري بواجهة زجاجية وأدوار مرنة تناسب فرق العمل المتغيرة. التركيز على الإضاءة الطبيعية والتهوية والوضوح في الحركة الرأسية والأفقية.</p>',
       imgs: [
-        'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&h=900&fit=crop',
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&h=600&fit=crop'
+        'assets/img/1497366216548-37526070297c-1400x900.jpg',
+        'assets/img/1486406146926-c627a92ad1ab-800x600.jpg',
+        'assets/img/1497366754035-f200968a6e72-800x600.jpg'
       ]
     },
     museum: {
@@ -158,9 +161,9 @@
       specs: [['المساحة','6000 م²'],['السنة','2023'],['النوع','ثقافي'],['الموقع','القاهرة']],
       body: '<p>مركز ثقافي ومتحف بكتلة نحتية ومدخل مفتوح يستقبل الجمهور. المسار الداخلي يربط قاعات العرض بفراغات الاستراحة والإطلالات الخارجية.</p>',
       imgs: [
-        'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400&h=900&fit=crop',
-        'https://images.unsplash.com/photo-1487958449943-2429e8be8624?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&fit=crop'
+        'assets/img/1600566753086-00f18fb6b3ea-1400x900.jpg',
+        'assets/img/1487958449943-2429e8be8624-800x600.jpg',
+        'assets/img/1600047509807-ba8f99d2cdde-800x600.jpg'
       ]
     },
     resort: {
@@ -171,9 +174,9 @@
       specs: [['المساحة','25000 م²'],['السنة','2024'],['النوع','منتجع'],['الوحدات','80']],
       body: '<p>منتجع سياحي بمساحات مفتوحة وإطلالات وخدمات متكاملة. التخطيط يفصل بين حركة الزوار والخدمات مع الحفاظ على الهوية البصرية للمكان.</p>',
       imgs: [
-        'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1400&h=900&fit=crop',
-        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop'
+        'assets/img/1600047509807-ba8f99d2cdde-1400x900.jpg',
+        'assets/img/1600596542815-ffad4c1539a9-800x600.jpg',
+        'assets/img/1600585154340-be6161a56a0c-800x600.jpg'
       ]
     },
     beach: {
@@ -184,9 +187,9 @@
       specs: [['المساحة','320 م²'],['السنة','2024'],['النوع','بيت صيفي'],['الموقع','ساحل']],
       body: '<p>بيت صيفي مفتوح على البحر مع تراسات مظللة وخامات مناسبة للمناخ الساحلي. المخطط يتابع خط الأفق ويقلل من التعرض المباشر للشمس في أوقات الذروة.</p>',
       imgs: [
-        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&h=900&fit=crop',
-        'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1487958449943-2429e8be8624?w=800&h=600&fit=crop'
+        'assets/img/1600596542815-ffad4c1539a9-1400x900.jpg',
+        'assets/img/1600047509807-ba8f99d2cdde-800x600.jpg',
+        'assets/img/1487958449943-2429e8be8624-800x600.jpg'
       ]
     },
     mall: {
@@ -197,9 +200,9 @@
       specs: [['المساحة','18000 م²'],['السنة','2024'],['النوع','تجزئة'],['المحاور','3']],
       body: '<p>مركز تسوق بواجهة حضرية واضحة ومسارات حركة سلسة بين المحلات والفراغات العامة. التصميم يوازن بين الجاذبية التجارية وسهولة التشغيل.</p>',
       imgs: [
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&h=900&fit=crop',
-        'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&h=600&fit=crop'
+        'assets/img/1486406146926-c627a92ad1ab-1400x900.jpg',
+        'assets/img/1497366216548-37526070297c-800x600.jpg',
+        'assets/img/1600566753086-00f18fb6b3ea-800x600.jpg'
       ]
     },
     workspace: {
@@ -210,9 +213,9 @@
       specs: [['المساحة','450 م²'],['السنة','2025'],['النوع','مكتب'],['محطات','40']],
       body: '<p>مساحة عمل مرنة بإضاءة طبيعية وتخطيط مفتوح مع مناطق اجتماعات هادئة. الخامات والألوان تدعم التركيز والراحة لفترات العمل الطويلة.</p>',
       imgs: [
-        'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&h=900&fit=crop',
-        'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop'
+        'assets/img/1497366754035-f200968a6e72-1400x900.jpg',
+        'assets/img/1497366216548-37526070297c-800x600.jpg',
+        'assets/img/1600607687939-ce8a6c25118c-800x600.jpg'
       ]
     }
   };
@@ -286,8 +289,9 @@
 
   function renderProject() {
     const lang = (window.DEZN_I18N && window.DEZN_I18N.getLang()) || 'ar';
-    const base = PROJECTS[id] || PROJECTS.villa;
-    const en = PROJECTS_EN[id] || PROJECTS_EN.villa;
+    const source = DB || PROJECTS;
+    const base = source[id] || source.villa || PROJECTS.villa;
+    const en = base.en || PROJECTS_EN[id] || PROJECTS_EN.villa;
     const p = lang === 'en' ? Object.assign({}, base, en) : base;
 
     document.title = p.title + ' | DEZN';
@@ -311,15 +315,15 @@
     document.getElementById('mainImg').onclick = () => openLb(p.imgs[0]);
 
     // Related titles
-    const related = Object.entries(PROJECTS)
+    const related = Object.entries(source)
       .filter(([k, v]) => k !== id && v.category === base.category)
       .slice(0, 3);
     const more = related.length < 3
-      ? Object.entries(PROJECTS).filter(([k]) => k !== id && !related.find(r => r[0] === k)).slice(0, 3 - related.length)
+      ? Object.entries(source).filter(([k]) => k !== id && !related.find(r => r[0] === k)).slice(0, 3 - related.length)
       : [];
     const allRel = [...related, ...more].slice(0, 4);
     document.getElementById('related').innerHTML = allRel.map(([k, v]) => {
-      const thumb = v.imgs[0].replace(/w=\d+/, 'w=400').replace(/h=\d+/, 'h=400');
+      const thumb = v.thumb || (v.imgs[0] || '').replace(/w=\d+/, 'w=400').replace(/h=\d+/, 'h=400');
       const title = lang === 'en' && PROJECTS_EN[k] ? PROJECTS_EN[k].title : v.title;
       return `<a href="project.html?id=${k}" class="suggestion-card">
         <img src="${thumb}" alt="${title}" loading="lazy">
@@ -346,6 +350,27 @@
 
   renderProject();
   window.addEventListener('dezn-lang', renderProject);
+
+  /* the file's own projects are the fallback; published rows replace them */
+  if (window.DEZNP) window.DEZNP.published().then(function (rows) {
+    if (!rows || !rows.length) return;
+    DB = {};
+    rows.forEach(function (r) {
+      DB[r.id] = {
+        title: r.title, catLabel: r.catLabel, category: r.category,
+        meta: r.meta, specs: r.specs, body: r.body, imgs: r.imgs,
+        thumb: r.thumb, cover: r.cover,
+        en: {
+          title: r.titleEn || r.title,
+          catLabel: r.catLabelEn || r.catLabel,
+          meta: r.metaEn || r.meta,
+          specs: (r.specsEn && r.specsEn.length) ? r.specsEn : r.specs,
+          body: r.bodyEn || r.body
+        }
+      };
+    });
+    renderProject();
+  });
 
   </script>
   <script src="./script.js"></script>
