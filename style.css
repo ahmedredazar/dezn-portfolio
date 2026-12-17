@@ -1388,12 +1388,3 @@ body.lang-en .breadcrumb {
   direction: ltr;
   justify-content: flex-start;
 }
-
-/* ---- DEZN bracket mark (v4) ---- */
-.logo-mark { display: block; height: 38px; width: auto; color: #fff; flex: none; }
-.logo-mark.small  { height: 36px; }
-.logo-mark.medium { height: 70px; margin: 0 auto 16px; }
-.logo-mark.large  { height: 100px; margin: 0 auto 20px; }
-.logo-mark path { fill: currentColor; }
-.logo-text { display: flex; flex-direction: column; align-items: center; line-height: 1; }
-.logo-text .logo-sub { font-size: 0.5rem; font-weight: 600; letter-spacing: 0.3em; margin-top: 5px; color: #d0d0d0; }
