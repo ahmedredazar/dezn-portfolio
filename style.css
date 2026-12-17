@@ -1439,15 +1439,15 @@ html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,body.lang-ar h1,body.la
 h1.brand-word,h2.brand-word{display:block!important;text-align:center;line-height:0;overflow:visible!important;width:auto!important;height:auto!important;margin:0 0 6px}
 h1.brand-word .logo-word,h2.brand-word .logo-word{display:inline-block!important;vertical-align:middle}
 
-/* ---- v5c: Ink header + footer, Bone logo on the dark surface ---- */
-.header{background:#14110F;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgba(207,197,180,0.28)}
-.header .nav a{color:rgba(243,237,226,0.66)}
-.header .nav a:hover{color:#F3EDE2}
-.header .nav a.active{color:#F3EDE2;border-bottom:2px solid var(--clay);padding-bottom:4px}
-.header .lang-toggle{background:transparent;border:1px solid rgba(243,237,226,0.45);color:#F3EDE2}
-.header .lang-toggle:hover{background:#F3EDE2;border-color:#F3EDE2;color:#14110F}
-.header .search-box{background:#F3EDE2;border-color:rgba(207,197,180,0.55)}
-.footer{background:#14110F;border-top:1px solid rgba(207,197,180,0.28)}
-.footer p{color:rgba(243,237,226,0.66)}
-.footer a{color:rgba(243,237,226,0.66)}
-.footer a:hover{color:#F3EDE2}
+/* ---- v5d: light Paper header + footer, Ink logo, same treatment at every width ---- */
+.header{background:#FCFAF6;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #CFC5B4}
+.header .nav a{color:rgba(20,17,15,0.62)}
+.header .nav a:hover{color:#14110F}
+.header .nav a.active{color:#14110F;border-bottom:2px solid var(--clay);padding-bottom:4px}
+.header .lang-toggle{background:transparent;border:1px solid rgba(20,17,15,0.45);color:#14110F}
+.header .lang-toggle:hover{background:#14110F;border-color:#14110F;color:#FCFAF6}
+.header .search-box{background:#F3EDE2;border-color:#CFC5B4}
+.footer{background:#FCFAF6;border-top:1px solid #CFC5B4}
+.footer p{color:rgba(20,17,15,0.72)}
+.footer a{color:rgba(20,17,15,0.72)}
+.footer a:hover{color:#14110F}
