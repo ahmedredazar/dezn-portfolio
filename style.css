@@ -589,16 +589,17 @@ img { max-width: 100%; display: block; }
 .project-main .project-main-img { margin-bottom: 0; }
 .project-gallery__item { position: relative; margin: 0; }
 .dl {
-  position: absolute; inset-inline-start: 10px; bottom: 10px;
-  width: 36px; height: 36px; display: grid; place-items: center;
+  position: absolute; inset-inline-start: 9px; bottom: 9px;
+  width: 28px; height: 28px; display: grid; place-items: center;
   border-radius: 50%; border: 1px solid rgba(255,255,255,.30);
   background: rgba(0,0,0,.55); color: #fff; cursor: pointer;
   opacity: .8; transition: opacity .2s, border-color .2s, background .2s;
 }
 .dl:hover, .dl:focus-visible { opacity: 1; border-color: #fff; background: rgba(0,0,0,.75); }
-.dl svg { display: block; }
+.dl svg { display: block; width: 12px; height: 12px; }
 @media (max-width: 700px) {
-  .dl { width: 44px; height: 44px; inset-inline-start: 8px; bottom: 8px; opacity: .9; }
+  .dl { width: 32px; height: 32px; inset-inline-start: 8px; bottom: 8px; opacity: .9; }
+  .dl svg { width: 13px; height: 13px; }
 }
 
 .project-body { color: #aaa; font-size: 1.05rem; line-height: 1.85; }
