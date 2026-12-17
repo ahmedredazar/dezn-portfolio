@@ -50,7 +50,12 @@
   </section>
 
   <div class="project-layout">
-    <img class="project-main-img" id="mainImg" src="" alt="">
+    <figure class="project-main">
+      <img class="project-main-img" id="mainImg" src="" alt="">
+      <button class="dl" type="button" id="mainDl" hidden aria-label="تحميل الصورة">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v10"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+      </button>
+    </figure>
 
     <div class="specs" id="specs"></div>
 
@@ -306,13 +311,36 @@
       `<div class="spec-item"><strong>${k}</strong><span>${v}</span></div>`
     ).join('');
     const gal = document.getElementById('gallery');
-    gal.innerHTML = p.imgs.slice(1).map(src =>
-      `<img src="${src}" alt="" loading="lazy" data-full="${src}">`
+    gal.innerHTML = p.imgs.slice(1).map((src, i) =>
+      `<figure class="project-gallery__item">
+         <img src="${src}" alt="" loading="lazy" data-full="${src}">
+         <button class="dl" type="button" data-full="${src}" data-name="${id}-${i + 1}.jpg" aria-label="تحميل الصورة">
+           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v10"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+         </button>
+       </figure>`
     ).join('');
     gal.querySelectorAll('img').forEach(img => {
       img.onclick = () => openLb(img.dataset.full || img.src);
     });
+    gal.querySelectorAll('.dl').forEach(btn => {
+      btn.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        downloadImage(btn.dataset.full, btn.dataset.name);
+      };
+    });
     document.getElementById('mainImg').onclick = () => openLb(p.imgs[0]);
+
+    /* the cover downloads under the project's own name */
+    const mainDl = document.getElementById('mainDl');
+    if (mainDl && p.imgs[0]) {
+      mainDl.hidden = false;
+      mainDl.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        downloadImage(p.imgs[0], id + '.jpg');
+      };
+    }
 
     // Related titles
     const related = Object.entries(source)
@@ -335,6 +363,32 @@
   const id = new URLSearchParams(location.search).get('id') || 'villa';
   // Lightbox
   const lb = document.getElementById('lightbox');
+  /* save the picture itself, not a link to it: the file is fetched and handed
+     to the browser under a name that says which project it belongs to */
+  function downloadImage(url, name) {
+    if (!url) return;
+    fetch(url, { mode: 'cors' }).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.blob();
+    }).then(blob => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    }).catch(() => {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+  }
+
   function openLb(src) {
     document.getElementById('lbImg').src = src;
     lb.classList.add('open');
