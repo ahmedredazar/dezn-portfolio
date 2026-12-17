@@ -34,6 +34,14 @@ create table if not exists public.portfolio_projects (
   updated_at   timestamptz not null default now()
 );
 
+-- the policies decide which rows a role may see or change; these grants decide
+-- whether the role may touch the table at all. Without them PostgREST answers
+-- "permission denied for table portfolio_projects" even though the policies are
+-- right, so they belong with the table.
+grant usage on schema public to anon, authenticated;
+grant select on public.portfolio_projects to anon, authenticated;
+grant insert, update, delete on public.portfolio_projects to authenticated;
+
 alter table public.portfolio_projects enable row level security;
 
 -- the public reads what is published; an editor reads everything, drafts included
