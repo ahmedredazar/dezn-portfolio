@@ -1,0 +1,11 @@
+# DEZN portfolio
+# This file sits at the site's own path. Google reads robots.txt only from the
+# root of the host (ahmedredazar.github.io/robots.txt), which is a different
+# repository, so this one is for the crawlers that read it per directory and as
+# documentation of intent. The studio carries a noindex tag of its own, which is
+# what actually keeps it out of search results.
+User-agent: *
+Allow: /
+Disallow: /studio.html
+
+Sitemap: https://ahmedredazar.github.io/dezn-portfolio/sitemap.xml
